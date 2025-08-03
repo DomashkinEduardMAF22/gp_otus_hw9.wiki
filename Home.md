@@ -108,4 +108,15 @@ SELECT
     threshold,
     madlib.roc_point('roc_input', 'true_label', 'prob', threshold) AS point
 FROM generate_series(0.1, 0.9, 0.1) threshold;
+
+
+-- Оценка модели(accuracy)
+SELECT 
+    SUM(CASE WHEN diabetes = prediction::INT THEN 1 ELSE 0 END)::FLOAT / COUNT(*) AS accuracy
+FROM predictions;
+
+
+ accuracy 
+----------
+     0.75
 ```
